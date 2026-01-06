@@ -5,7 +5,7 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col'
 import ListGroup from 'react-bootstrap/ListGroup'
 
-function Cart({ cart }) {
+function Cart({ cart, removeFromCart }) {
   const [products, setProducts] = useState([])
   const [cartProducts, setCartProducts] = useState([])
   const [subTotal, setSubTotal] = useState(0)
@@ -56,7 +56,7 @@ function Cart({ cart }) {
                 <Button 
                   variant="warning" 
                   className='me-1'
-                  onClick={() => addToCart(product.id)}
+                  onClick={() => removeFromCart(product.id)}
                 >
                   { cart.includes(product.id) ? 
                     'Remove from cart' :

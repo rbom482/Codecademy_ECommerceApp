@@ -15,6 +15,11 @@ function App() {
     setCart([...cart, productId])
   }
 
+  function removeFromCart(productId) {
+    let updatedCart = cart.filter(p => p != productId)
+    setCart(updatedCart)
+  }
+
   return (
     <BrowserRouter>
       <NavbarComponent cart={cart} />
@@ -28,7 +33,14 @@ function App() {
                 addToCart={addToCart} 
               />} 
           />
-          <Route path="/cart" element={<CartPage cart={cart} />} />
+          <Route 
+            path="/cart" 
+            element={
+            <CartPage 
+              cart={cart} 
+              removeFromCart={removeFromCart}
+            />} 
+          />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Container>
